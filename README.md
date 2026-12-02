@@ -49,7 +49,8 @@
   
   train set과 test set의 image size보정 및 Data augmentation
 
-  ``` patches = split_image(image, self.patch_size, self.stride)
+  ```python
+    patches = split_image(image, self.patch_size, self.stride)
     mask_patches = split_mask(mask, self.patch_size, self.stride)
     transformed_patches = [self.transform(image=patch, mask=mask)["image"] for patch,mask in zip(patches, mask_patches)]
     transformed_masks = [self.transform(image=patch, mask=mask)["mask"] for patch,mask in zip(patches, mask_patches)]
@@ -95,8 +96,8 @@
 3. ensemble
 - weight-mean ensemble
 
-#|model|weight
-|--|---|---|
+| # | Model | Weight |
+|---|---|---|
 |0|stride112_hrnet_20.pt|0.3|
 |1|stride112_divided_deepUnet_40_transfer.pt|0.3|
 |2|stride56_divided_unet_13.pt|0.2|
